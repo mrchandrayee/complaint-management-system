@@ -1,0 +1,42 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Next.js
+.next/
+out/
+
+# Build output
+build/
+dist/
+
+# Environment variables
+# .env
+# .env.*
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+
+# Python (if using Django)
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# PostgreSQL
+*.psql
+
+# Misc
+coverage/
+*.local 

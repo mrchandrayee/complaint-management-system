@@ -1,0 +1,114 @@
+// Prisma schema for the complaint platform
+
+// Configure the connection to the database
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Set the database client output directory
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Define the tables as models
+model User {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(50)
+  email         String   @unique @db.VarChar(255)
+  phone         String   @unique @db.VarChar(20)
+  password      String
+  role          Role     @default(USER)
+  userType      UserType @default(POSTER)
+  avatar        String?
+  location      Json?
+  profile       Json?
+  verification  Json?
+  statistics    Json?
+  preferences   Json?
+  status        Status?  @default(ACTIVE)
+  lastLogin     DateTime?
+  loginAttempts Int      @default(0)
+  lockUntil     DateTime?
+  passwordResetToken String?
+  passwordResetExpires DateTime?
+  refreshTokens String[]
+ 
+  models        Complaint[] @relation("ComplaintsPosted")
+  resolutions   Complaint[] @relation("ComplaintsResolved")
+ 
+  createdAt     DateTime   @default(now()) @db.Timestamp(6)
+  updatedAt     DateTime   @updatedAt @db.Timestamp(6)
+}
+
+enum Role {
+  USER
+  SOLVER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum UserType {
+  POSTER
+  SOLVER
+  BOTH
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  BANNED
+}
+
+model Complaint {
+  id              Int       @id @default(autoincrement())
+  title           String    @db.VarChar(200)
+  description     String    @db.Text
+  category        String
+  priority        Priority  @default(MEDIUM)
+  status          ComplaintStatus @default(PENDING)
+  posterId        Int
+  solverId        Int?
+ 
+  poster          User      @relation("ComplaintsPosted", fields: [posterId], references: [id])
+  solver          User?     @relation("ComplaintsResolved", fields: [solverId], references: [id])
+ 
+  location        Json?
+  media           Json?
+  tags            String[]
+  isAnonymous     Boolean   @default(false)
+  visibility      Visibility @default(PUBLIC)
+  urgencyLevel    Int       @default(5)
+  expectedResolutionTime Int @default(72)
+  interactions    Json?
+  resolution      Json?
+  escalation      Json?
+  metadata        Json?
+  expiresAt       DateTime?
+  isActive        Boolean   @default(true)
+ 
+  createdAt       DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt       DateTime  @updatedAt @db.Timestamp(6)
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ComplaintStatus {
+  PENDING
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+  REJECTED
+}
+
+enum Visibility {
+  PUBLIC
+  PRIVATE
+  RESTRICTED
+}
