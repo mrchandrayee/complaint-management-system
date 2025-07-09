@@ -1,0 +1,19 @@
+.root {
+  composes: global(div.MuiDataGrid-root) from global;
+}
+
+.toolbar {
+  composes: global(div.MuiDataGrid-toolbar) from global;
+}
+
+.columnHeader {
+  composes: global(div.MuiDataGrid-columnHeader) from global;
+}
+
+.cell {
+  composes: global(div.MuiDataGrid-cell) from global;
+}
+
+.row {
+  composes: global(div.MuiDataGrid-row) from global;
+}

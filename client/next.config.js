@@ -2,6 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
+  transpilePackages: ['@mui/x-data-grid', '@mui/material', '@emotion/react', '@emotion/styled'],
+  modularizeImports: {
+    '@mui/x-data-grid': {
+      transform: '@mui/x-data-grid/{{member}}'
+    }
+  },
   images: {
     domains: ['localhost', 'res.cloudinary.com'],
     remotePatterns: [
